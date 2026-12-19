@@ -214,7 +214,7 @@ ENUM_NEXT:
                                 *errorOccured = SALENUM_CANCEL;
                             return NULL; // cancel, we are done
                         }
-                        data->EnumLastIndex++; // skip the directory with a long name and continue with another directory or file (or exit the directory)
+                        data->EnumLastIndex++; // skip the directory with a long name and continue with the next item (directory or file), or exit the directory
                     }
                     else
                     {
