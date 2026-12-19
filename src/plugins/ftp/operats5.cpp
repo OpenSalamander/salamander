@@ -201,7 +201,7 @@ BOOL CFTPWorkersList::DeleteWorkers(int workerInd, CFTPWorker** victims,
                 worker->ReleaseData(uploadFirstWaitingWorker);
                 Workers.Detach(workerInd);
                 if (!Workers.IsGood())
-                    Workers.ResetState(); // disconnection must always succeed (error = cannot shrink the array)
+                    Workers.ResetState(); // Detach must succeed even if shrinking the worker array fails.
                 if (worker->CanDeleteFromDelWorkers())
                     *(victims + (*foundVictims)++) = worker; // add them among the victims (DeleteSocket() will be called on them later)
             }
@@ -217,7 +217,7 @@ BOOL CFTPWorkersList::DeleteWorkers(int workerInd, CFTPWorker** victims,
             worker->ReleaseData(uploadFirstWaitingWorker);
             Workers.Detach(Workers.Count - 1);
             if (!Workers.IsGood())
-                Workers.ResetState(); // disconnection must always succeed (error = cannot shrink the array)
+                Workers.ResetState(); // Detach must succeed even if shrinking the worker array fails.
             if (worker->CanDeleteFromDelWorkers())
                 *(victims + (*foundVictims)++) = worker; // add them among the victims (DeleteSocket() will be called on them later)
         }
