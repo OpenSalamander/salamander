@@ -371,7 +371,7 @@ DWORD SalCheckPath(BOOL echo, const char* path, DWORD err, BOOL postRefresh, HWN
 
 // Tries to access 'path' and optionally restores network connections via
 // CheckAndRestoreNetworkConnection and CheckAndConnectUNCNetworkPath.
-// Returns TRUE when the path is accessible. 'parent' is the parent message box;
+// Returns TRUE when the path is accessible. 'parent' is the parent of the message box;
 // 'tryNet' specifies whether attempting to restore the connection makes sense.
 BOOL SalCheckAndRestorePath(HWND parent, const char* path, BOOL tryNet);
 
@@ -1700,7 +1700,7 @@ extern char ThousandsSeparator[5];
 extern int ThousandsSeparatorLen;
 
 extern DWORD SalamanderStartTime;     // Salamander start time (GetTickCount)
-extern DWORD SalamanderExceptionTime; // time of the exception in Salamander (GetTickCount) or the last Bug Report dialog time
+extern DWORD SalamanderExceptionTime; // time of the exception in Salamander (GetTickCount) or the time when the Bug Report dialog was last invoked
 
 extern BOOL SkipOneActivateRefresh; // should refresh be skipped when the main window is activated? (for internal viewers)
 
