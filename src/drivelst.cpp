@@ -3105,7 +3105,7 @@ BOOL CDrivesList::RebuildMenu()
         // remove old data
         DestroyData();
         // get new ones
-        BuildData(TRUE); // A timeout cannot be used; reading the CD label takes a long time (1.5 s), and the system notifies the drive before the label has been read.
+        BuildData(TRUE); // Do not use a timeout: reading the CD volume label takes about 1.5 s, and the system notification arrives before the label has been read.
         // remove items from menu
         MenuPopup->RemoveAllItems();
         // get new items
