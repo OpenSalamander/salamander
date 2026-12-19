@@ -1516,7 +1516,7 @@ void CMenuPopup::OnKeyReturn(BOOL* leaveMenu, DWORD* retValue)
     if (SelectedItemIndex == -1 ||
         (Items[SelectedItemIndex]->State & MENU_STATE_GRAYED) &&
             !(SharedRes->MenuBar != NULL && SharedRes->MenuBar->HelpMode &&                      // Petr: negation: we are opened from the menubar and in HelpMode (Shift+F1) +
-              (Items[SelectedItemIndex]->SubMenu == NULL || Items[SelectedItemIndex]->ID != 0))) // Petr: plus we have a command ID or submenu (a "grayed" submenu cannot be opened)
+              (Items[SelectedItemIndex]->SubMenu == NULL || Items[SelectedItemIndex]->ID != 0))) // Petr: plus we have a command ID or a submenu ID (a "grayed" submenu cannot be opened)
         return;
     if (OpenedSubMenu != NULL)
         TRACE_E("OpenedSubMenu != NULL");
@@ -2260,7 +2260,7 @@ void CMenuPopup::DoDispatchMessage(MSG* msg, BOOL* leaveMenu, DWORD* retValue, B
             CMenuItem* item = popup->Items[popup->SelectedItemIndex];
             if (!(item->State & MENU_STATE_GRAYED) ||
                 SharedRes->MenuBar != NULL && SharedRes->MenuBar->HelpMode && // Petr: we are opened from the menubar and in HelpMode (Shift+F1) +
-                    (item->SubMenu == NULL || item->ID != 0))                 // Petr: and we have a command ID or submenu (a "grayed" submenu cannot be opened)
+                    (item->SubMenu == NULL || item->ID != 0))                 // Petr: and we have an ID for the command or submenu (a "grayed" submenu cannot be opened)
             {
                 if (!(item->State & MENU_STATE_GRAYED) && // Petr: a "grayed" submenu cannot be opened
                     item->SubMenu != NULL && item->SubMenu != popup->OpenedSubMenu)
@@ -2378,7 +2378,7 @@ void CMenuPopup::DoDispatchMessage(MSG* msg, BOOL* leaveMenu, DWORD* retValue, B
                     !((popup->Items[itemIndex]->Type & MENU_TYPE_SEPARATOR) ||
                       (popup->Items[itemIndex]->State & MENU_STATE_GRAYED) &&
                           !(SharedRes->MenuBar != NULL && SharedRes->MenuBar->HelpMode &&                     // Petr: negation: opened from the menubar and in HelpMode (Shift+F1) +
-                            (popup->Items[itemIndex]->SubMenu == NULL || popup->Items[itemIndex]->ID != 0)))) // Petr: plus we have a command ID or submenu (a "grayed" submenu cannot be expanded)
+                            (popup->Items[itemIndex]->SubMenu == NULL || popup->Items[itemIndex]->ID != 0)))) // Petr: plus we have a command ID or a submenu ID (a "grayed" submenu cannot be expanded)
                 {
                     newItemIndex = itemIndex;
                 }
